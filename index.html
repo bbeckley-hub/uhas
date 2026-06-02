@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>UHAS Microbial Bioinformatics Workshop | Full Manual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-body: #f5f7fc;
+      --card-bg: #ffffff;
+      --text-primary: #1a2c3e;
+      --text-secondary: #2d3e50;
+      --header-bg-start: #0b2b3b;
+      --header-bg-end: #1a4a5f;
+      --accent: #7bc5ae;
+      --accent-dark: #1a4a5f;
+      --border-light: #e2edf2;
+      --code-bg: #1e2f3a;
+      --code-text: #eef4ff;
+      --toc-bg: #f0f4f8;
+    }
+    body.dark {
+      --bg-body: #121826;
+      --card-bg: #1e293b;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --header-bg-start: #0f172a;
+      --header-bg-end: #1e293b;
+      --accent: #5ee0b0;
+      --accent-dark: #2d6a4f;
+      --border-light: #334155;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+      --toc-bg: #0f172a;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    /* Header */
+    .flyer-header {
+      background: linear-gradient(98deg, var(--header-bg-start) 0%, var(--header-bg-end) 100%);
+      color: white;
+      padding: 2rem 2rem 1.5rem 2rem;
+      position: relative;
+    }
+    .flyer-header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .flyer-header h1 i { margin-right: 12px; color: var(--accent); }
+    .flyer-tagline { border-left: 4px solid var(--accent); padding-left: 1rem; margin-bottom: 1rem; opacity: 0.9; }
+    .flyer-details { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; font-size: 0.9rem; }
+    .detail-item, .contact-badge { background: rgba(255,255,255,0.12); padding: 0.4rem 1rem; border-radius: 40px; display: inline-flex; align-items: center; gap: 8px; }
+    .contact-badge { background: var(--accent); color: #0b2b3b; font-weight: 600; }
+    .dark-toggle, .pdf-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      color: white;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+      margin-left: 0.5rem;
+    }
+    .dark-toggle i, .pdf-btn i { margin-right: 6px; }
+    /* TOC */
+    .toc {
+      background: var(--toc-bg);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .toc h2 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.4rem 1rem;
+    }
+    .toc a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: block;
+    }
+    .toc a:hover { text-decoration: underline; }
+    /* content */
+    .content {
+      padding: 2rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 1.8rem 0 1rem;
+      color: var(--accent-dark);
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+    }
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.5rem;
+      color: var(--text-primary);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .info-card {
+      background: var(--bg-body);
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border-light);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--card-bg);
+      border-radius: 1rem;
+      overflow: auto;
+      display: block;
+    }
+    th, td {
+      border: 1px solid var(--border-light);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg-body); font-weight: 600; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 1rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+      position: relative;
+    }
+    code {
+      background: var(--bg-body);
+      padding: 0.2rem 0.4rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 8px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+      color: var(--code-text);
+    }
+    footer {
+      background: var(--bg-body);
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border-light);
+    }
+    @media (max-width: 700px) {
+      .content { padding: 1.2rem; }
+      .flyer-header h1 { font-size: 1.3rem; }
+    }
+    @media print {
+      .dark-toggle, .pdf-btn, .toc, .copy-btn { display: none; }
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="flyer-header">
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 1rem;">
+      <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> Dark mode</button>
+      <button class="pdf-btn" id="pdfDownloadBtn"><i class="fas fa-download"></i> Save as PDF</button>
+    </div>
+    <h1><i class="fas fa-dna"></i> HANDS-ON MICROBIAL DATA ANALYSIS<br> & SCIENTIFIC COMMUNICATION</h1>
+    <div class="flyer-tagline">Empowering Future Scientists for Global Health Impact</div>
+    <div class="flyer-details">
+      <span class="detail-item"><i class="fas fa-calendar-alt"></i> Friday, June 5, 2026 | 8:00 a.m. – 6:00 p.m.</span>
+      <span class="detail-item"><i class="fas fa-map-marker-alt"></i> ICT SIMULATION LAB, UHAS Main Campus, Ho, Ghana</span>
+      <span class="detail-item"><i class="fas fa-users"></i> Graduate & Undergraduate students (UHAS)</span>
+      <span class="contact-badge"><i class="fas fa-globe-africa"></i> Dr Innocent Afeke – ASM Ambassador, Ghana</span>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <h2><i class="fas fa-list"></i> Table of Contents</h2>
+    <div class="toc-grid">
+      <a href="#sec1">1. Workshop Objectives & Schedule</a>
+      <a href="#sec2">2. Central Dogma & NGS</a>
+      <a href="#sec3">3. File Formats & Extensions</a>
+      <a href="#sec4">4. Public Databases & Web Tools</a>
+      <a href="#sec5">5. Navigating NCBI</a>
+      <a href="#sec6">6. Quality Control (FastQC in Galaxy)</a>
+      <a href="#sec7">7. Assembly & Assembly Evaluation</a>
+      <a href="#sec8">8. Web-Based Workflows (Typing, Annotation, Phylogeny)</a>
+      <a href="#sec9">9. Interpreting Results</a>
+      <a href="#sec10">10. Metadata & Microreact Maps</a>
+      <a href="#sec11">11. Sample Data & Exercises</a>
+      <a href="#sec12">12. Installing Ubuntu & Conda</a>
+      <a href="#sec13">13. Basic Linux Commands</a>
+      <a href="#sec14">14. Conda Environments</a>
+      <a href="#sec15">15. Introduction to GitHub</a>
+      <a href="#sec16">16. Complete Web-Based Workflow</a>
+      <a href="#sec17">17. Common Pitfalls & Troubleshooting</a>
+      <a href="#sec18">18. Ethics & Data Sharing</a>
+      <a href="#sec19">19. Alternative Web Platforms</a>
+      <a href="#sec20">20. Glossary</a>
+      <a href="#sec21">21. Further Reading & Citations</a>
+      <a href="#sec22">22. Post-Workshop Quiz</a>
+      <a href="#sec23">23. Quick Reference Card</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Section 1 -->
+    <h2 id="sec1">1. Workshop Objectives & Schedule</h2>
+    <p><strong>By the end of this workshop, you will be able to:</strong> Understand key file formats, search NCBI, perform QC/assembly/typing/annotation/phylogeny using free web tools (Galaxy, CGE, Proksee, PathogenWatch, BV‑BRC, Microreact), interpret results, install Ubuntu & Conda, use GitHub, avoid common errors, and handle metadata ethically.</p>
+    <h3>Suggested Schedule (2 days)</h3>
+    <table><thead><tr><th>Time</th><th>Day 1</th><th>Day 2</th></tr></thead><tbody>
+      <tr><td>09:00–09:30</td><td>Central dogma, NGS, file formats</td><td>Genome annotation (BV‑BRC)</td></tr>
+      <tr><td>09:30–10:30</td><td>NCBI databases – search & download</td><td>Phylogenetic trees (PathogenWatch)</td></tr>
+      <tr><td>10:30–11:00</td><td>Quality control (FastQC in Galaxy)</td><td>Metadata + Microreact maps</td></tr>
+      <tr><td>11:00–11:15</td><td>Break</td><td>Break</td></tr>
+      <tr><td>11:15–12:30</td><td>Assembly + QUAST evaluation</td><td>Interpretation, thresholds, pitfalls</td></tr>
+      <tr><td>12:30–13:30</td><td>Lunch</td><td>Lunch</td></tr>
+      <tr><td>13:30–14:30</td><td>Typing & genotyping (CGE)</td><td>Ethics + alternative platforms</td></tr>
+      <tr><td>14:30–15:30</td><td>Proksee visualisation + CGE</td><td>Linux + Conda install guide</td></tr>
+      <tr><td>15:30–16:00</td><td>Exercises 1–2</td><td>Exercises 3–4 + quiz</td></tr>
+      <tr><td>16:00–16:30</td><td>Q&A</td><td>Final discussion & further resources</td></tr>
+    </tbody></table>
+
+    <h2 id="sec2">2. The Central Dogma & NGS (Very Brief)</h2>
+    <p><strong>Central Dogma:</strong> DNA → RNA → Protein. <strong>NGS</strong> produces millions of short reads (FASTQ). Bioinformatics turns raw data into answers: species, resistance, evolution.</p>
+
+    <h2 id="sec3">3. File Formats & Extensions</h2>
+    <table><thead><tr><th>Format</th><th>Extension</th><th>Content</th><th>Analogy</th></tr></thead><tbody>
+      <tr><td>FASTA</td><td>.fasta, .fa</td><td>Just sequence</td><td>Plain text list</td></tr>
+      <tr><td>FASTQ</td><td>.fastq, .fq</td><td>Sequence + quality scores</td><td>FASTA + report card</td></tr>
+      <tr><td>GenBank</td><td>.gb, .gbk</td><td>Annotated sequence (genes, CDS)</td><td>Labeled map</td></tr>
+      <tr><td>GFF3</td><td>.gff3</td><td>Coordinates of features</td><td>Spreadsheet</td></tr>
+      <tr><td>SAM/BAM</td><td>.sam, .bam</td><td>Aligned reads</td><td>Puzzle pieces</td></tr>
+    </tbody></table>
+    <pre>>NC_000962.3 Mycobacterium tuberculosis H37Rv
+ATGCCGACGTAGCTAGCTAGCTAGCTAGCTAGC</pre>
+
+    <h2 id="sec4">4. Public Databases & Web Tools (No Linux Needed)</h2>
+    <div class="card-grid">
+      <div class="info-card"><i class="fas fa-database"></i> <strong>NCBI</strong><br><a href="https://www.ncbi.nlm.nih.gov" target="_blank">https://www.ncbi.nlm.nih.gov</a><br>GenBank, SRA, Assembly</div>
+      <div class="info-card"><i class="fas fa-dna"></i> <strong>UniProt</strong><br><a href="https://www.uniprot.org" target="_blank">https://www.uniprot.org</a><br>Protein annotations</div>
+      <div class="info-card"><i class="fas fa-chart-pie"></i> <strong>Proksee</strong><br><a href="https://proksee.ca" target="_blank">https://proksee.ca</a><br>Circular genome maps</div>
+      <div class="info-card"><i class="fas fa-biohazard"></i> <strong>CGE</strong><br><a href="https://www.genomicepidemiology.org" target="_blank">https://www.genomicepidemiology.org</a><br>MLST, ResFinder, PlasmidFinder</div>
+      <div class="info-card"><i class="fas fa-chart-line"></i> <strong>Galaxy</strong><br><a href="https://usegalaxy.org" target="_blank">https://usegalaxy.org</a><br>Web workflows: QC, assembly, phylogeny</div>
+      <div class="info-card"><i class="fas fa-tree"></i> <strong>PathogenWatch</strong><br><a href="https://pathogen.watch" target="_blank">https://pathogen.watch</a><br>Phylogenetic trees</div>
+      <div class="info-card"><i class="fas fa-microscope"></i> <strong>BV‑BRC (PATRIC)</strong><br><a href="https://www.bv-brc.org" target="_blank">https://www.bv-brc.org</a><br>Annotation, resistance, virulence</div>
+      <div class="info-card"><i class="fas fa-map-marked-alt"></i> <strong>Microreact</strong><br><a href="https://microreact.org" target="_blank">https://microreact.org</a><br>Tree + metadata maps</div>
+      <div class="info-card"><i class="fas fa-chart-simple"></i> <strong>QUAST web</strong><br><a href="http://quast.sourceforge.net/quast" target="_blank">http://quast.sourceforge.net/quast</a><br>Assembly metrics (N50)</div>
+    </div>
+
+    <h2 id="sec5">5. Navigating NCBI Databases – Step by Step</h2>
+    <p><strong>Nucleotide</strong>: individual genes or whole genomes. <strong>Assembly</strong>: reference genomes with N50, contigs. <strong>SRA</strong>: raw FASTQ – use Galaxy “Fasterq-dump”. <strong>BioProject</strong>: study context.<br>Example: <code>"Klebsiella pneumoniae" AND "whole genome"</code>.</p>
+
+    <h2 id="sec6">6. Quality Control of Raw Reads – FastQC in Galaxy</h2>
+    <p><strong>Why?</strong> Low quality ruins downstream analysis. <strong>Steps:</strong> Upload FASTQ → FastQC → view report. Good: per‑base Q>30, GC peak, adapter <5%. Bad: trim with Trimmomatic (<code>LEADING:20 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:50</code>).</p>
+
+    <h2 id="sec7">7. Assembly & Assembly Evaluation</h2>
+    <p><strong>Assemble:</strong> SPAdes (Galaxy). <strong>Evaluate:</strong> QUAST web – target N50 >20k bp, #contigs <200.</p>
+
+    <h2 id="sec8">8. Web‑Based Microbial Analysis Workflows</h2>
+    <h3>8.1 Typing & Genotyping (CGE)</h3>
+    <p>ResFinder, MLST, PlasmidFinder – thresholds: identity ≥98%, coverage ≥70% = true positive.</p>
+    <h3>8.2 Genome Annotation (BV‑BRC)</h3>
+    <p>Upload FASTA → get annotated GenBank, resistance/virulence genes.</p>
+    <h3>8.3 Phylogenetic Constructions</h3>
+    <p><strong>PathogenWatch</strong> (quick trees) or <strong>Galaxy</strong> (MAFFT → FastTree → iTOL).</p>
+
+    <h2 id="sec9">9. Interpreting Results – Turning Data into Biological Insights</h2>
+    <p><em>blaCTX‑M‑15</em> → ESBL resistance. ST258 → high‑risk clone. Bootstrap >90% reliable. <em>stx</em> → Shiga toxin risk.</p>
+
+    <h2 id="sec10">10. Handling Metadata & Visualising on Maps (Microreact)</h2>
+    <p>Prepare CSV (ID, Date, Country, Phenotype). Upload tree + CSV → interactive map.</p>
+
+    <h2 id="sec11">11. Sample Data, Exercises & Answer Keys</h2>
+    <p><strong>Ex1:</strong> Download <em>Salmonella enterica</em> LT2 from NCBI Assembly → open in Proksee.<br>
+    <strong>Ex2:</strong> ResFinder on sample_contigs.fasta → <em>aph(3'')-Ib</em>, <em>sul2</em>.<br>
+    <strong>Ex3:</strong> FastQC on bad read → per‑base quality drops → trim.<br>
+    <strong>Ex4:</strong> Microreact tree + metadata → Vietnam most resistant.</p>
+
+    <h2 id="sec12">12. Quick Guide: Installing Ubuntu (for later) & Conda</h2>
+    <pre>Windows PowerShell (Admin): wsl --install
+Restart, launch Ubuntu.
+# Install Miniconda
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+conda config --add channels bioconda conda-forge
+conda install fastqc</pre>
+
+    <h2 id="sec13">13. Basic Linux Commands (1‑page primer)</h2>
+    <table><tr><th>Command</th><th>Example</th><th>Action</th></tr>
+    <tr><td>pwd</td><td>pwd</td><td>print working directory</td></tr>
+    <tr><td>ls</td><td>ls -lh</td><td>list files</td></tr>
+    <tr><td>cd</td><td>cd data/</td><td>change directory</td></tr>
+    <tr><td>mkdir</td><td>mkdir results</td><td>make folder</td></tr>
+    <tr><td>cp</td><td>cp file1 file2</td><td>copy</td></tr>
+    <tr><td>mv</td><td>mv old new</td><td>move/rename</td></tr>
+    <tr><td>rm</td><td>rm temp.txt</td><td>delete (careful)</td></tr>
+    <tr><td>head</td><td>head -20 file.fasta</td><td>first 20 lines</td></tr></table>
+
+    <h2 id="sec14">14. Conda Environments – Why & How</h2>
+    <pre>conda create -n myenv python=3.9
+conda activate myenv
+conda install -c bioconda spades prokka
+conda deactivate</pre>
+
+    <h2 id="sec15">15. Introduction to GitHub – Codes & Tools Repository</h2>
+    <p>Search <strong>bactopia</strong>, <strong>sanger-pathogens/Prokka</strong>. Read README, download ZIP, use Issues.</p>
+
+    <h2 id="sec16">16. From Raw File to Actionable Insights (Complete Workflow)</h2>
+    <pre>FASTQ → Galaxy (FastQC + Trimmomatic) → SPAdes → QUAST → BV‑BRC annotation → CGE typing → Proksee → PathogenWatch tree → Microreact map → Report</pre>
+
+    <h2 id="sec17">17. Common Pitfalls & Troubleshooting Table</h2>
+    <table><tr><th>Problem</th><th>Solution</th></tr>
+    <tr><td>ResFinder shows no genes</td><td>Upload assembled contigs, not raw reads</td></tr>
+    <tr><td>FastQC adapter red flag</td><td>Trimmomatic / fastp</td></tr>
+    <tr><td>High # contigs (>1000)</td><td>Check contamination (Kraken2)</td></tr>
+    <tr><td>Galaxy disk quota exceeded</td><td>Delete old histories</td></tr>
+    <tr><td>Conda solving forever</td><td>New environment, install one by one</td></tr></table>
+
+    <h2 id="sec18">18. Ethics and Data Sharing in Microbial Bioinformatics</h2>
+    <p>✅ Do: anonymise IDs, remove human reads (Kraken2), follow policy. ❌ Don’t: upload PHI, assume web tools are HIPAA/GDPR compliant.</p>
+
+    <h2 id="sec19">19. Alternative Web Platforms (in case of downtime)</h2>
+    <p>Galaxy down → UseGalaxy.eu / BV‑BRC. CGE down → BV‑BRC resistance. Proksee down → BV‑BRC viewer. PathogenWatch down → Microreact + FastTree (Galaxy).</p>
+
+    <h2 id="sec20">20. Glossary (Expanded)</h2>
+    <p><strong>Contig</strong>: continuous assembled DNA. <strong>MLST</strong>: multilocus sequence typing. <strong>N50</strong>: length where 50% of assembly is in contigs ≥ that size. <strong>k‑mer</strong>: substring of length k. <strong>Core genome</strong>: genes in all strains. <strong>Pangenome</strong>: core + accessory.</p>
+
+    <h2 id="sec21">21. Further Reading & Citations</h2>
+    <p>Quainoo et al. (2017) Clin Microbiol Rev. Galaxy Training: <a href="https://training.galaxyproject.org" target="_blank">training.galaxyproject.org</a>. BV‑BRC docs: <a href="https://www.bv-brc.org/docs/quickstart.html" target="_blank">quickstart</a>.</p>
+
+    <h2 id="sec22">22. Post‑Workshop Self‑Assessment Quiz</h2>
+    <ol><li>Which file contains quality scores? a) FASTA b) FASTQ c) GenBank</li><li>blaKPC‑2 indicates resistance to? (carbapenems)</li><li>Good bacterial N50? a) 500 bp b) 5,000 bp c) >20,000 bp</li><li>Galaxy adapter removal tool? a) FastQC b) SPAdes c) Trimmomatic</li><li>Why metadata on a tree? a) decoration b) links to dates/locations c) reduces size</li></ol>
+    <p><strong>Answers:</strong> 1-b, 2-carbapenems, 3-c, 4-c, 5-b</p>
+
+    <h2 id="sec23">23. Quick Reference Card (One‑page summary)</h2>
+    <p><strong>FASTA</strong>: >header then sequence. <strong>FASTQ</strong>: @header + sequence + '+' + quality.<br>
+    <strong>QC thresholds</strong>: Q>30, adapter <5%. <strong>Assembly targets</strong>: N50>20k, contigs<200.<br>
+    <strong>Typing thresholds</strong>: id≥98%, cov≥70%. <strong>Conda basics</strong>: create -n env, activate, install.<br>
+    <strong>GitHub</strong>: read README, download ZIP, check Issues.<br>
+    <strong>Ethics</strong>: anonymise, remove human reads.</p>
+    <p><em>End of manual. This work is licensed under CC BY‑NC 4.0.</em></p>
+  </div>
+
+  <footer>
+    <i class="fas fa-chalkboard"></i> UHAS Microbial Bioinformatics Workshop • Hands‑on web tools + future Linux/Conda • Contact: iafeke@uhas.edu.gh<br>
+    <span>© 2026 University of Health and Allied Sciences, Ghana</span>
+  </footer>
+</div>
+
+<script>
+  // Dark mode
+  const toggle = document.getElementById('darkModeToggle');
+  if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    toggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i> Light mode' : '<i class="fas fa-moon"></i> Dark mode';
+  });
+  // Copy buttons for all pre blocks
+  document.querySelectorAll('pre').forEach(pre => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+    btn.onclick = () => {
+      navigator.clipboard.writeText(pre.innerText);
+      btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Copy', 1500);
+    };
+    pre.style.position = 'relative';
+    pre.appendChild(btn);
+  });
+  // PDF download (print)
+  document.getElementById('pdfDownloadBtn').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
